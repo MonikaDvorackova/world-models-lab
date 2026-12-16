@@ -113,12 +113,20 @@ def forecast(model, initial, decay, memory):
     return np.stack(predictions, axis=2), np.stack(clipped, axis=2)
 
 
-def experiment(episodes=200, contexts=60, seeds=SEEDS, eval_seed=400):
+def experiment(episodes=200, contexts=60, seeds=SEEDS, eval_seed=400, *,
+               regimes=None, noise_levels=(0., .01)):
+    regimes = REGIMES if regimes is None else regimes
+    if not regimes or not noise_levels or len(set(noise_levels)) != len(noise_levels):
+        raise ValueError("need unique noise levels and nonempty regimes")
+    if any(not np.isfinite(n) or n < 0 for n in noise_levels):
+        raise ValueError("invalid noise level")
+    if any(np.shape(tau) != (2,) or not np.all(np.isfinite(tau)) or np.any(np.asarray(tau) <= 0) for tau in regimes.values()):
+        raise ValueError("invalid time constants")
     if episodes < 2 or contexts < 1 or not seeds or len(set(seeds)) != len(seeds) or eval_seed in seeds:
         raise ValueError("invalid training/evaluation split")
     fitted = {seed: fit(seed, episodes) for seed in seeds}
     rows = []
-    for regime, tau in REGIMES.items():
+    for regime, tau in regimes.items():
         sim = ShiftSimulator(tau)
         rng = np.random.default_rng(eval_seed)
         trajectories = [episode(sim, rng, int(rng.integers(WINDOW, 61))) for _ in range(contexts)]
@@ -131,7 +139,7 @@ def experiment(episodes=200, contexts=60, seeds=SEEDS, eval_seed=400):
         known = np.broadcast_to(np.exp(-DT/np.asarray(tau)), (contexts, 2))
         # Physical state at forecast start remains exact; noise applies to observer history.
         noise = np.random.default_rng(eval_seed+1).normal(size=hist[:, :, 2:4].shape)
-        for std in (0., .01):
+        for std in noise_levels:
             observed = hist.copy()
             observed[:, :, 2:4] += std*noise
             for seed, (base, augmented, observer) in fitted.items():
@@ -179,18 +187,18 @@ def experiment(episodes=200, contexts=60, seeds=SEEDS, eval_seed=400):
                                 tau2=None if w is None else float(-DT/np.log(decay[i,1])),
                                 clipped_fraction=float(clipped[i,:,:h].mean())))
     summary = []
-    for regime in REGIMES:
-        for std in (0., .01):
+    for regime in regimes:
+        for std in noise_levels:
             for mode in MODES:
                 for h in HORIZONS:
                     cells = [r for r in rows if (r["regime"],r["noise"],r["mode"],r["horizon"]) == (regime,std,mode,h)]
                     summary.append(dict(regime=regime, noise=std, mode=mode, horizon=h,
                         cells=len(cells), **{k: float(np.mean([r[k] for r in cells])) if cells[0][k] is not None else None
                         for k in ("correct","regret","velocity_rmse","activation_rmse","tau1","tau2","clipped_fraction")}))
-    return {"config": {"regimes": REGIMES, "window": WINDOW, "tau_bounds": TAU_BOUNDS, "tau_grid_points": 80,
+    return {"config": {"regimes": regimes, "window": WINDOW, "tau_bounds": TAU_BOUNDS, "tau_grid_points": 80,
                         "train_seeds": list(seeds), "eval_seed": eval_seed,
                         "episodes": episodes, "contexts": contexts, "actions": ACTIONS.tolist(),
-                        "horizons": HORIZONS, "velocity_history_noise": [0.,.01]},
+                        "horizons": HORIZONS, "velocity_history_noise": list(noise_levels)},
             "provenance": {"mujoco": mujoco.__version__, "numpy": np.__version__,
                            "python": platform.python_version(), "nominal_xml_sha256": hashlib.sha256(XML.encode()).hexdigest()},
             "summary": summary, "rows": rows}

@@ -147,3 +147,28 @@ Noise is additive Gaussian velocity observation noise (0.01 rad/s standard devia
 The full factorial grid contains 38,880 decision cells across four regimes, two noise levels, three training seeds, 60 contexts, nine modes and three shared horizons. These are not independent samples. This is a fixed-morphology simulator without contacts, with a known first-order actuator family, privileged nominal training labels, bounded time-constant search and exact initial physical state; it does not demonstrate generalization to arbitrary unseen actuator dynamics or physical robots. Standardized feature clipping is inherited from the earlier experiment.
 
 Artifacts: [summary CSV](results/actuator_shift/summary.csv), [configuration and all aggregate metrics](results/actuator_shift/report.json), [compressed context-level decisions, fitted time constants and regret](results/actuator_shift/).
+
+## Frozen holdout evaluation
+
+The exploratory trajectory-fit result above was followed by a new evaluation. The [protocol and implementation were committed before the full holdout run](https://github.com/MonikaDvorackova/world-models-lab/commit/f06adc3aabcb634405ef7772d7001b220ee58039). This is an internal timestamped protocol, not an external preregistration. The original methods and hyperparameters were not changed; the experiment function was parameterized to accept new regimes and noise levels.
+
+Three new nominal training seeds (110–112), evaluation seed 901, and 80 matched contexts per regime were used. The primary endpoint is the paired difference in action accuracy (adaptive minus fixed nominal window fit), averaged equally across the three new shifted regimes and training seeds, at horizon 15 and history velocity noise 0.01 rad/s. A nominal control and 0.025 rad/s noise are secondary. The bootstrap resamples the 80 matched contexts while retaining all seeds and regimes together (5,000 draws); intervals are conditional on these three trained models and fixed simulator regimes. They do not establish population-level or real-robot generalization.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python -m experiments.actuator_shift_validation
+```
+
+| Regime (time constants in seconds) | Fixed nominal, 0.01 noise | Adaptive, 0.01 noise | Fixed nominal, 0.025 noise | Adaptive, 0.025 noise |
+| --- | ---: | ---: | ---: | ---: |
+| Nominal (0.12, 0.20) | 99.58% | 85.00% | 99.17% | 60.42% |
+| Moderately fast (0.09, 0.14) | 80.00% | 90.42% | 80.83% | 78.75% |
+| Moderately slow (0.18, 0.31) | 81.67% | 76.67% | 80.83% | 60.42% |
+| Reverse asymmetric (0.33, 0.075) | 28.33% | 88.33% | 29.17% | 80.42% |
+
+Primary shifted-regime macro accuracy: **63.33% fixed vs 85.14% adaptive**, a paired gain of 21.81 percentage points (conditional context-bootstrap 95% interval +14.86 to +28.47 points). Mean regret drops from 0.39816 to 0.01273 (difference −0.38543; interval −0.47723 to −0.29582). The three seed-specific macro accuracy gains are +22.08, +22.92 and +20.42 points.
+
+The benefit is dominated by the reverse-asymmetric regime (+60 points); adaptation is **not uniformly preferable**. In the moderately slow regime at the primary noise level, accuracy falls by 5 points and mean regret rises from 0.00814 to 0.01624; at the stronger noise level, the decline is 20.42 points. The nominal control loses 14.58 and 38.75 points under the two noise levels. This confirms a substantial adaptation penalty when shift is absent or mild and observations are noisy. It does not establish a safe decision rule for choosing when to adapt. The next methodological challenge is validating a shift detector or shrinkage policy on separately held-out contexts; the present results must not serve as its final evaluation.
+
+The 51,840 decision cells include nine modes, three horizons, three training seeds, four regimes, two noise levels and 80 contexts. These are not independent samples. Limitations from the exploratory study remain: privileged nominal training labels, known first-order actuator family, a single contact-free morphology and exact initial physical state; noise is applied only to the history.
+
+Artifacts: [frozen protocol](protocols/actuator_shift_validation.json), [summary CSV](results/actuator_shift_validation/summary.csv), [paired effects, intervals and provenance](results/actuator_shift_validation/report.json), [compressed context-level decisions](results/actuator_shift_validation/).

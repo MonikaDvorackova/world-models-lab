@@ -1,0 +1,24 @@
+{
+  "training_episodes": 200,
+  "train_seeds": [110, 111, 112],
+  "evaluation_seed": 901,
+  "contexts": 80,
+  "regimes": {
+    "nominal": [0.12, 0.20],
+    "both_moderately_fast": [0.09, 0.14],
+    "both_moderately_slow": [0.18, 0.31],
+    "reverse_asymmetric": [0.33, 0.075]
+  },
+  "noise_levels": [0.01, 0.025],
+  "primary_horizon": 15,
+  "primary_noise": 0.01,
+  "primary_regimes": ["both_moderately_fast", "both_moderately_slow", "reverse_asymmetric"],
+  "baseline_mode": "observer_nominal_fit",
+  "adaptive_mode": "observer_adaptive_fit",
+  "primary_metric": "paired accuracy difference (adaptive minus fixed), equally weighted over the three shifted regimes and training seeds",
+  "secondary_metric": "paired regret difference (adaptive minus fixed), negative favors adaptation",
+  "bootstrap_seed": 902,
+  "bootstrap_draws": 5000,
+  "bootstrap_unit": "matched evaluation context; keep all regimes and training seeds together",
+  "scope": "One simulated morphology, known first-order actuator family, privileged nominal training labels, exact forecast-initial physical state. No hyperparameter or method changes after result inspection. Noise 0.025 and nominal control are secondary. Intervals are conditional on these regimes and three training seeds, not population-level generalization."
+}
