@@ -122,3 +122,28 @@ The first, unbounded polynomial-feature rollout produced nonfinite values in the
 This is a supervised simulator-state observer, using privileged training labels and known filter parameters. It is not a learned latent neural model, proof of generalization to unknown actuator parameters or real robots, or a novelty claim. The task has a single simulated morphology, no contact, constant candidate commands and a narrow velocity-regulation cost. Noise is applied only to the estimator's history, not to all sensors or the initial physical state; no robustness claim beyond the reported grid is supported. Evaluation contexts and nested horizons are shared across seeds and models; the 240 cells per model/horizon are not independent samples. No claim is made about omitted-controller-memory discrepancies in other environments.
 
 Artifacts: [config and summary](results/history_observer/report.json), [summary CSV](results/history_observer/summary.csv), [raw per-seed/horizon results, history, activation estimates, and oracle candidate costs](results/history_observer/), [arm XML](results/history_observer/arm.xml).
+
+## Held-out actuator dynamics and window-based adaptation
+
+Can the history observer retain useful action rankings when its actuator time constants change? Train all regressors only at the nominal parameters (0.12 s, 0.20 s), then evaluate four regimes: nominal, twice as fast (0.06, 0.10), twice as slow (0.24, 0.40), and asymmetric (0.06, 0.40). The nominal physical transition and pre-transition activation regressors are frozen during evaluation. Each of three training seeds uses 200 independently sampled episodes; each regime contains 60 held-out contexts, generated with matched random initial states and commands across regimes. Each context has a 24-transition history; nine candidate actions and three prediction horizons are evaluated.
+
+The observer predicts pre-transition activation from observed positions, velocities, velocity differences and commands, using privileged activation labels during nominal training only. At evaluation, it estimates filter decay per context and joint either by direct least squares on consecutive inferred activations or by fitting the entire inferred activation trajectory. The trajectory fit profiles out the initial activation analytically (bounded to [-1, 1]) for each of 80 candidate time constants on a logarithmic grid from 0.04 to 0.60 s, then chooses the minimum residual. Fixed-nominal and known-test-parameter versions use the same fitting procedure with a single candidate each; an oracle additionally receives true current activation. The known-parameter and oracle variants are references, not deployment assumptions.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python -m experiments.actuator_shift
+```
+
+Horizon 15 (0.15 s), action accuracy in percent:
+
+| Evaluation regime | Fixed nominal, window fit | Adaptive window fit | Known parameters, window fit | Fixed nominal, noisy history | Adaptive pairwise, noisy history | Adaptive window fit, noisy history | Known parameters, noisy window fit |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Nominal | 98.89 | 98.33 | 98.89 | 98.89 | 47.22 | 86.11 | 98.89 |
+| Faster | 74.44 | 93.33 | 97.22 | 74.44 | 61.11 | 84.44 | 96.11 |
+| Slower | 82.22 | 96.11 | 100.00 | 82.22 | 52.78 | 88.89 | 100.00 |
+| Asymmetric | 37.78 | 96.67 | 96.67 | 37.78 | 42.78 | 91.11 | 96.67 |
+
+Noise is additive Gaussian velocity observation noise (0.01 rad/s standard deviation) applied **only** to the history; the forecast begins from exact physical state. The asymmetric noisy case improves from 37.78% to 91.11% accuracy under window adaptation, and mean squared-speed regret decreases from 0.3268 to 0.0153. Adaptation is not uniformly beneficial: the nominal noisy case drops to 86.11% from 98.89%, and the slower noisy case increases regret (0.0129 versus 0.0097) despite improving accuracy. Direct pairwise decay estimation is strongly noise-sensitive, motivating the trajectory-fit variant added after inspecting the initial results on this same grid. These are exploratory rather than confirmatory results; an independent evaluation is needed to establish robustness.
+
+The full factorial grid contains 38,880 decision cells across four regimes, two noise levels, three training seeds, 60 contexts, nine modes and three shared horizons. These are not independent samples. This is a fixed-morphology simulator without contacts, with a known first-order actuator family, privileged nominal training labels, bounded time-constant search and exact initial physical state; it does not demonstrate generalization to arbitrary unseen actuator dynamics or physical robots. Standardized feature clipping is inherited from the earlier experiment.
+
+Artifacts: [summary CSV](results/actuator_shift/summary.csv), [configuration and all aggregate metrics](results/actuator_shift/report.json), [compressed context-level decisions, fitted time constants and regret](results/actuator_shift/).
