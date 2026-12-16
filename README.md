@@ -172,3 +172,53 @@ The benefit is dominated by the reverse-asymmetric regime (+60 points); adaptati
 The 51,840 decision cells include nine modes, three horizons, three training seeds, four regimes, two noise levels and 80 contexts. These are not independent samples. Limitations from the exploratory study remain: privileged nominal training labels, known first-order actuator family, a single contact-free morphology and exact initial physical state; noise is applied only to the history.
 
 Artifacts: [frozen protocol](protocols/actuator_shift_validation.json), [summary CSV](results/actuator_shift_validation/summary.csv), [paired effects, intervals and provenance](results/actuator_shift_validation/report.json), [compressed context-level decisions](results/actuator_shift_validation/).
+
+## Selective adaptation without actuator-activation labels
+
+A follow-up asks whether a validation gate can distinguish beneficial online
+adaptation from unnecessary adaptation. See the [frozen protocol](protocols/selective_adaptation.md)
+and [complete results](results/selective_adaptation/). Unlike the earlier
+supervised observer, training uses only physical observations and commands:
+a command-derived proxy is reconstructed using known nominal actuator dynamics
+after washout. The test gate fits nominal and adaptive candidates on a history
+prefix and checks their velocity residuals on the disjoint suffix, then refits
+the selected model on the available observations. A nominal calibration split
+sets each model's threshold; no test regime identity or true activation labels
+are supplied to the model. All tested velocities, including the forecast
+initial state, receive the designated observation noise.
+
+```bash
+OPENBLAS_NUM_THREADS=1 python -m experiments.selective_adaptation
+python -m pytest -q
+```
+
+Horizon 15 (0.15 s), macro action accuracy, averaged over 3 training seeds,
+100 matched contexts per regime and 3 noise levels:
+
+| Regime | State only | Fixed nominal | Always adapt | Selective | Selective gate fires |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Nominal | 30.33% | 98.56% | 95.00% | 98.33% | 5.56% |
+| Mild | 33.56% | 94.56% | 93.67% | 96.33% | 55.89% |
+| Faster | 21.78% | 81.33% | 92.56% | 92.11% | 90.56% |
+| Slower | 36.00% | 84.56% | 93.11% | 93.33% | 80.67% |
+| Reversed asymmetry | 17.44% | 38.11% | 95.22% | 94.78% | 98.67% |
+| Overall | 27.82% | 79.42% | 93.91% | 94.98% | 66.27% |
+
+Selective minus fixed nominal: +15.56 percentage points (paired context
+bootstrap conditional 95% interval +12.87 to +18.27 pp). Selective minus
+always adapt: +1.07 pp (+0.22 to +2.02 pp). Mean decision regret is 0.00313
+versus 0.00427 for always adapt and 0.19307 for fixed nominal. The largest
+noise level yields 90.93% selective versus 88.33% always adapt. The gate
+does not invariably win: the faster and reversed-asymmetry cells have
+slightly lower accuracy than always-adapt; nominal accuracy is slightly
+below fixed nominal. The experiment contains 54,000 repeated evaluations,
+not 54,000 independent samples.
+
+**Scope:** nonprivileged observed-state training, conditional on known nominal
+first-order actuator structure and washout. This is still a narrow, simulated,
+contact-free two-joint task with observable q/v, constant candidate actions,
+engineered features and known nominal parameters. The gate is calibrated on
+nominal contexts; no formal significance or safety guarantee on arbitrary
+shifts, general robot performance or algorithmic novelty is established.
+Calibration and held-out evaluation use disjoint seeds and no test outcomes
+were used to change the protocol.
