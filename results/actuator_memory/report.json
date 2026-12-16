@@ -1,0 +1,134 @@
+{
+  "config": {
+    "n_train": 3000,
+    "n_contexts": 120,
+    "train_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "eval_seed": 200,
+    "actions": [
+      -1.0,
+      0.0,
+      1.0
+    ],
+    "activations": [
+      -0.8,
+      0.8
+    ],
+    "horizons": [
+      1,
+      5,
+      15,
+      30
+    ],
+    "tie_tolerance": 1e-08
+  },
+  "provenance": {
+    "mujoco": "3.3.7",
+    "numpy": "2.5.5",
+    "python": "3.12.16",
+    "xml_sha256": "bf0f3a9e5aaed431c91a148529240bb8e1abe3881831fbf8c271253d9d8a0e59"
+  },
+  "summary": [
+    {
+      "horizon": 1,
+      "model": "state_only",
+      "cells": 1200,
+      "mean_q_rmse": 0.0008940049564570476,
+      "mean_v_rmse": 0.08940049564570492,
+      "accuracy": 1.0,
+      "mean_regret": 0.0,
+      "oracle_action_reversal_contexts": 0,
+      "contexts": 120,
+      "mean_velocity_difference": 0.17878009509808676
+    },
+    {
+      "horizon": 1,
+      "model": "with_activation",
+      "cells": 1200,
+      "mean_q_rmse": 5.765442712578743e-13,
+      "mean_v_rmse": 5.7917539805895614e-11,
+      "accuracy": 1.0,
+      "mean_regret": 0.0,
+      "oracle_action_reversal_contexts": 0,
+      "contexts": 120,
+      "mean_velocity_difference": 0.17878009509808676
+    },
+    {
+      "horizon": 5,
+      "model": "state_only",
+      "cells": 1200,
+      "mean_q_rmse": 0.006935937600696034,
+      "mean_v_rmse": 0.25828404963724644,
+      "accuracy": 0.4191666666666667,
+      "mean_regret": 0.1044083875128187,
+      "oracle_action_reversal_contexts": 59,
+      "contexts": 120,
+      "mean_velocity_difference": 0.7351220168789877
+    },
+    {
+      "horizon": 5,
+      "model": "with_activation",
+      "cells": 1200,
+      "mean_q_rmse": 4.939859022495988e-12,
+      "mean_v_rmse": 1.8802025142970072e-10,
+      "accuracy": 1.0,
+      "mean_regret": 0.0,
+      "oracle_action_reversal_contexts": 59,
+      "contexts": 120,
+      "mean_velocity_difference": 0.7351220168789877
+    },
+    {
+      "horizon": 15,
+      "model": "state_only",
+      "cells": 1200,
+      "mean_q_rmse": 0.03823697017230562,
+      "mean_v_rmse": 0.5453041679508529,
+      "accuracy": 0.3516666666666667,
+      "mean_regret": 1.5494983690189492,
+      "oracle_action_reversal_contexts": 63,
+      "contexts": 120,
+      "mean_velocity_difference": 1.2662140762525667
+    },
+    {
+      "horizon": 15,
+      "model": "with_activation",
+      "cells": 1200,
+      "mean_q_rmse": 3.1942639819197744e-11,
+      "mean_v_rmse": 4.708755976026834e-10,
+      "accuracy": 1.0,
+      "mean_regret": 0.0,
+      "oracle_action_reversal_contexts": 63,
+      "contexts": 120,
+      "mean_velocity_difference": 1.2662140762525667
+    },
+    {
+      "horizon": 30,
+      "model": "state_only",
+      "cells": 1200,
+      "mean_q_rmse": 0.11137000476996366,
+      "mean_v_rmse": 0.8334964144470576,
+      "accuracy": 0.28,
+      "mean_regret": 4.583425353495567,
+      "oracle_action_reversal_contexts": 30,
+      "contexts": 120,
+      "mean_velocity_difference": 0.6716512334024766
+    },
+    {
+      "horizon": 30,
+      "model": "with_activation",
+      "cells": 1200,
+      "mean_q_rmse": 9.771169748523199e-11,
+      "mean_v_rmse": 6.890157810188036e-10,
+      "accuracy": 1.0,
+      "mean_regret": 0.0,
+      "oracle_action_reversal_contexts": 30,
+      "contexts": 120,
+      "mean_velocity_difference": 0.6716512334024766
+    }
+  ]
+}
