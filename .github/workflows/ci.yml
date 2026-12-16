@@ -31,3 +31,8 @@ jobs:
         with:
           name: history-observer-results
           path: /tmp/history-observer
+      - run: OPENBLAS_NUM_THREADS=1 python -m experiments.actuator_shift --out /tmp/actuator-shift
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actuator-shift-results
+          path: /tmp/actuator-shift
