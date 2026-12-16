@@ -36,3 +36,8 @@ jobs:
         with:
           name: actuator-shift-results
           path: /tmp/actuator-shift
+      - run: OPENBLAS_NUM_THREADS=1 python -m experiments.actuator_shift_validation --out /tmp/actuator-shift-validation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: actuator-shift-validation-results
+          path: /tmp/actuator-shift-validation
