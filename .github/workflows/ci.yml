@@ -26,3 +26,8 @@ jobs:
         with:
           name: actuator-memory-results
           path: /tmp/actuator-memory
+      - run: OPENBLAS_NUM_THREADS=1 python -m experiments.history_observer --out /tmp/history-observer
+      - uses: actions/upload-artifact@v4
+        with:
+          name: history-observer-results
+          path: /tmp/history-observer
