@@ -1,0 +1,21 @@
+<mujoco model="two_joint_history_observer">
+  <option timestep="0.01" gravity="0 0 -9.81" integrator="Euler"/>
+  <worldbody>
+    <body pos="0 0 1.2">
+      <joint name="shoulder" type="hinge" axis="0 1 0" damping="0.35"/>
+      <geom type="capsule" fromto="0 0 0 0 0 -0.5" size="0.05" mass="1"
+            contype="0" conaffinity="0"/>
+      <body pos="0 0 -0.5">
+        <joint name="elbow" type="hinge" axis="0 1 0" damping="0.25"/>
+        <geom type="capsule" fromto="0 0 0 0 0 -0.4" size="0.04" mass="0.7"
+              contype="0" conaffinity="0"/>
+      </body>
+    </body>
+  </worldbody>
+  <actuator>
+    <general joint="shoulder" dyntype="filterexact" dynprm="0.12"
+             gainprm="2" ctrllimited="true" ctrlrange="-1 1"/>
+    <general joint="elbow" dyntype="filterexact" dynprm="0.20"
+             gainprm="1" ctrllimited="true" ctrlrange="-1 1"/>
+  </actuator>
+</mujoco>
