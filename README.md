@@ -1,6 +1,17 @@
-# world-models-lab
+# World Models Lab
 
-System identification and rollout evaluation.
+System identification, learned dynamics and action-ranking evaluation under actuator memory and parameter shifts.
+
+## Start with the experiments
+
+| Study | Evidence |
+| --- | --- |
+| [Actuator-memory intervention](#mujoco-actuator-memory-intervention) | Controlled state intervention with matched observed position, velocity and candidate action. |
+| [Frozen shift holdout](#frozen-holdout-evaluation) | 63.33% fixed vs 85.14% adaptive macro action accuracy across shifted regimes at the primary noise setting; adaptation also hurts under some conditions. |
+| [Selective adaptation](#selective-adaptation-without-actuator-activation-labels) | 94.98% selective, 93.91% always-adapt and 79.42% fixed nominal macro action accuracy at horizon 15 across five simulator regimes and three noise levels. [Frozen protocol](protocols/selective_adaptation.md) · [Raw report](results/selective_adaptation/report.json) |
+| [Learned recurrent dynamics](#learned-recurrent-latent-dynamics-cpu-benchmark) | End-to-end recurrent transition comparison with persistence and an affine history baseline in a synthetic oscillator. |
+
+These are controlled simulation and synthetic-system experiments, not physical robot validation. The selective gate is evaluated on disjoint calibration/test seeds, but repeated evaluation cells are not independent samples and performance does not generalize automatically beyond the tested fixture.
 
 [Researcher's guide and replication tasks](RESEARCH.md) · [Contributing](CONTRIBUTING.md) · [Cite](CITATION.cff)
 
