@@ -2,6 +2,8 @@
 
 System identification and rollout evaluation.
 
+[Researcher's guide and replication tasks](RESEARCH.md) · [Contributing](CONTRIBUTING.md) · [Cite](CITATION.cff)
+
 ## Scope
 
 A small, inspectable, reproducible **v0.1 reference implementation**. The project is not presented as a production system or peer-reviewed research result.
