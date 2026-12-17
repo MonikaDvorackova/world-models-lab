@@ -222,3 +222,32 @@ nominal contexts; no formal significance or safety guarantee on arbitrary
 shifts, general robot performance or algorithmic novelty is established.
 Calibration and held-out evaluation use disjoint seeds and no test outcomes
 were used to change the protocol.
+
+
+## Learned recurrent latent dynamics (CPU benchmark)
+
+Run `OPENBLAS_NUM_THREADS=1 python -m experiments.neural_rollout`.
+A trainable history encoder, recurrent latent transition (48 units) and readout
+are optimized end-to-end through backpropagation through 20 future transitions.
+The target is observed position/velocity relative to the forecast start, not
+hidden actuator labels. Compare identical neural architectures with and without
+history, persistence, and a direct horizon-specific affine history regression.
+The nonlinear oscillator has a hidden filtered actuation state; training uses
+nominal dynamics only, with disjoint test seed under nominal, faster and slower
+actuators. All conditions share matched initial contexts and action sequences.
+
+| Regime (horizon 20) | Affine history | Neural without history | Neural with history |
+| --- | ---: | ---: | ---: |
+| Nominal | 0.00592 | 0.07966 | 0.02843 |
+| Faster | 0.11308 | 0.07664 | 0.04673 |
+| Slower | 0.08795 | 0.09378 | 0.06293 |
+
+Values are mean per-context rollout RMSE across 3 training seeds and 128
+matched evaluation contexts per regime. History helps the recurrent model in
+each regime; the affine baseline remains substantially better at nominal
+dynamics. This is a controlled synthetic oscillator experiment, not a neural
+MuJoCo or visual world model, and does not establish real-robot generalization.
+The 13,824 repeated decision-free forecast evaluations are not independent.
+Training and evaluation operate on exact position/velocity observations;
+no sensor noise or closed-loop control is evaluated. See [report](results/neural_rollout/report.json),
+[summary](results/neural_rollout/summary.csv) and compressed per-seed rows.

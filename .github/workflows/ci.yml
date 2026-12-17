@@ -12,6 +12,11 @@ jobs:
           python-version: '3.12'
       - run: python -m pip install -r requirements-research.txt
       - run: python -m pytest -q
+      - run: OPENBLAS_NUM_THREADS=1 python -m experiments.neural_rollout --out /tmp/neural-rollout
+      - uses: actions/upload-artifact@v4
+        with:
+          name: neural-rollout-results
+          path: /tmp/neural-rollout
   actuator-memory:
     runs-on: ubuntu-latest
     steps:
