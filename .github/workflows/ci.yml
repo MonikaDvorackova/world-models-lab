@@ -41,3 +41,8 @@ jobs:
         with:
           name: actuator-shift-validation-results
           path: /tmp/actuator-shift-validation
+      - run: OPENBLAS_NUM_THREADS=1 python -m experiments.selective_adaptation --out /tmp/selective-adaptation
+      - uses: actions/upload-artifact@v4
+        with:
+          name: selective-adaptation-results
+          path: /tmp/selective-adaptation
