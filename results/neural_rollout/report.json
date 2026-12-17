@@ -1,0 +1,320 @@
+{
+  "config": {
+    "train_seeds": [
+      51,
+      52,
+      53
+    ],
+    "test_seed": 601,
+    "n_train": 1024,
+    "n_test": 128,
+    "epochs": 80,
+    "history": 12,
+    "horizons": [
+      5,
+      10,
+      20
+    ],
+    "tau": {
+      "nominal": 0.15,
+      "fast": 0.075,
+      "slow": 0.3
+    },
+    "dt": 0.04,
+    "width": 48
+  },
+  "provenance": {
+    "numpy": "2.3.5",
+    "python": "3.12.16"
+  },
+  "summary": [
+    {
+      "regime": "nominal",
+      "mode": "persistence",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.1121773462586616,
+      "terminal_rmse": 0.16644437887454952
+    },
+    {
+      "regime": "nominal",
+      "mode": "persistence",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.20123599459799388,
+      "terminal_rmse": 0.3162208580340277
+    },
+    {
+      "regime": "nominal",
+      "mode": "persistence",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.3643890161688077,
+      "terminal_rmse": 0.5812241717777624
+    },
+    {
+      "regime": "nominal",
+      "mode": "affine_history",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.0007743439838754999,
+      "terminal_rmse": 0.0012782805809760161
+    },
+    {
+      "regime": "nominal",
+      "mode": "affine_history",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.0021589964442568868,
+      "terminal_rmse": 0.004014397933360131
+    },
+    {
+      "regime": "nominal",
+      "mode": "affine_history",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.0059177427487782765,
+      "terminal_rmse": 0.010481655256457896
+    },
+    {
+      "regime": "nominal",
+      "mode": "neural_state",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.04544777369478312,
+      "terminal_rmse": 0.06017074889405941
+    },
+    {
+      "regime": "nominal",
+      "mode": "neural_state",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.05959844803177474,
+      "terminal_rmse": 0.07513742364453678
+    },
+    {
+      "regime": "nominal",
+      "mode": "neural_state",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.07966220813635246,
+      "terminal_rmse": 0.11030876344754774
+    },
+    {
+      "regime": "nominal",
+      "mode": "neural_history",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.013749196582218395,
+      "terminal_rmse": 0.014287710833732786
+    },
+    {
+      "regime": "nominal",
+      "mode": "neural_history",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.01637845409196638,
+      "terminal_rmse": 0.0197671764266882
+    },
+    {
+      "regime": "nominal",
+      "mode": "neural_history",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.028431920782415087,
+      "terminal_rmse": 0.05033131466794747
+    },
+    {
+      "regime": "fast",
+      "mode": "persistence",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.11454904610152766,
+      "terminal_rmse": 0.16942439722404154
+    },
+    {
+      "regime": "fast",
+      "mode": "persistence",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.20384422458667406,
+      "terminal_rmse": 0.3181286977271048
+    },
+    {
+      "regime": "fast",
+      "mode": "persistence",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.36519886045580335,
+      "terminal_rmse": 0.5776681920899617
+    },
+    {
+      "regime": "fast",
+      "mode": "affine_history",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.03012203598777788,
+      "terminal_rmse": 0.04909007426435095
+    },
+    {
+      "regime": "fast",
+      "mode": "affine_history",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.06410153639709558,
+      "terminal_rmse": 0.10334777326549664
+    },
+    {
+      "regime": "fast",
+      "mode": "affine_history",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.11308409280877778,
+      "terminal_rmse": 0.1541871514724141
+    },
+    {
+      "regime": "fast",
+      "mode": "neural_state",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.04756561136612212,
+      "terminal_rmse": 0.059066279258268
+    },
+    {
+      "regime": "fast",
+      "mode": "neural_state",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.05797861662701975,
+      "terminal_rmse": 0.06780620103591742
+    },
+    {
+      "regime": "fast",
+      "mode": "neural_state",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.07663797888978635,
+      "terminal_rmse": 0.10717274277757005
+    },
+    {
+      "regime": "fast",
+      "mode": "neural_history",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.021997358505380177,
+      "terminal_rmse": 0.028443014411037287
+    },
+    {
+      "regime": "fast",
+      "mode": "neural_history",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.029914379633771762,
+      "terminal_rmse": 0.03880952554570546
+    },
+    {
+      "regime": "fast",
+      "mode": "neural_history",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.04672786688825864,
+      "terminal_rmse": 0.0689546322385302
+    },
+    {
+      "regime": "slow",
+      "mode": "persistence",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.11031795163470903,
+      "terminal_rmse": 0.16433078545429156
+    },
+    {
+      "regime": "slow",
+      "mode": "persistence",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.19958191157482705,
+      "terminal_rmse": 0.31566215927230107
+    },
+    {
+      "regime": "slow",
+      "mode": "persistence",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.36496756369273564,
+      "terminal_rmse": 0.58683609912063
+    },
+    {
+      "regime": "slow",
+      "mode": "affine_history",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.021821462248033625,
+      "terminal_rmse": 0.034729398594727345
+    },
+    {
+      "regime": "slow",
+      "mode": "affine_history",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.047777133061714494,
+      "terminal_rmse": 0.07783349389683825
+    },
+    {
+      "regime": "slow",
+      "mode": "affine_history",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.08794750026811497,
+      "terminal_rmse": 0.12271335196337234
+    },
+    {
+      "regime": "slow",
+      "mode": "neural_state",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.04331011333024868,
+      "terminal_rmse": 0.06168882335893374
+    },
+    {
+      "regime": "slow",
+      "mode": "neural_state",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.06393761890531796,
+      "terminal_rmse": 0.08600907049786854
+    },
+    {
+      "regime": "slow",
+      "mode": "neural_state",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.0937834105744505,
+      "terminal_rmse": 0.13062995847983097
+    },
+    {
+      "regime": "slow",
+      "mode": "neural_history",
+      "horizon": 5,
+      "cells": 384,
+      "rollout_rmse": 0.028442221705136064,
+      "terminal_rmse": 0.03882014114664336
+    },
+    {
+      "regime": "slow",
+      "mode": "neural_history",
+      "horizon": 10,
+      "cells": 384,
+      "rollout_rmse": 0.04275484452990982,
+      "terminal_rmse": 0.05768652734344992
+    },
+    {
+      "regime": "slow",
+      "mode": "neural_history",
+      "horizon": 20,
+      "cells": 384,
+      "rollout_rmse": 0.06292926161927821,
+      "terminal_rmse": 0.08571288560849717
+    }
+  ]
+}
