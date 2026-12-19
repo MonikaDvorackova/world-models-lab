@@ -1,5 +1,11 @@
 # World Models Lab
 
+**Research experiments** · Controlled simulation and synthetic dynamics
+
+**Verification:** Seeded experiments, raw reports and regression tests · [GitHub Actions](https://github.com/MonikaDvorackova/world-models-lab/actions)
+
+[Research engineering portfolio](https://github.com/MonikaDvorackova)
+
 System identification, learned dynamics and action-ranking evaluation under actuator memory and parameter shifts.
 
 ## Start with the experiments
