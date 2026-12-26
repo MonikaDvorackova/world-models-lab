@@ -211,6 +211,8 @@ OPENBLAS_NUM_THREADS=1 python -m experiments.selective_adaptation
 python -m pytest -q
 ```
 
+![Macro action accuracy at horizon 15](results/selective_adaptation/accuracy.svg)
+
 Horizon 15 (0.15 s), macro action accuracy, averaged over 3 training seeds,
 100 matched contexts per regime and 3 noise levels:
 
